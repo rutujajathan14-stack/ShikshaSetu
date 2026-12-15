@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShikshaSetu Navi Mumbai</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --primary:#14365d; --accent:#0f8a7b; --highlight:#e69d24; --text:#1b2430; --muted:#526071; --border:#d9e2ec; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:2.5rem; }
+    body.lite-mode { background:#fff; }
+    body.lite-mode .media-box { display:none !important; }
+    body.lite-mode .card { box-shadow:none; border:2px solid #1b2430; }
+    .top-bar { background:var(--primary); color:#fff; padding:0.75rem 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; position:sticky; top:0; z-index:10; }
+    .brand { font-weight:700; font-size:1.1rem; }
+    .controls { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .lang-btn,.lite-btn,.font-btn { border:1.5px solid rgba(255,255,255,0.4); background:rgba(255,255,255,0.12); color:#fff; padding:0.4rem 0.75rem; border-radius:6px; font-size:0.9rem; font-weight:600; cursor:pointer; min-height:38px; }
+    .lang-btn.active { background:var(--highlight); color:#111; border-color:var(--highlight); }
+    .lite-btn.active { background:#22c55e; color:#092211; border-color:#22c55e; }
+    .container { max-width:920px; margin:0 auto; padding:1rem; }
+    .status-strip { background:#e6f4f1; border-left:5px solid var(--accent); padding:0.7rem 0.9rem; border-radius:6px; margin-bottom:1rem; font-size:0.9rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1.25rem; }
+    .hero h1 { font-size:1.5rem; color:var(--primary); margin-bottom:0.4rem; }
+    .hero p { color:var(--muted); font-size:1rem; }
+    .section-title { font-size:1.2rem; color:var(--primary); margin:1.25rem 0 0.75rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; }
+    .media-box { background:linear-gradient(135deg,#1d4ed8,#0f8a7b); color:#fff; padding:1rem; border-radius:8px; margin-bottom:0.8rem; text-align:center; font-weight:600; }
+    .badge { display:inline-block; background:#eef2ff; color:#1e40af; font-size:0.78rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:99px; margin-bottom:0.4rem; width:fit-content; }
+    .card h3 { font-size:1.1rem; margin-bottom:0.35rem; }
+    .card p { color:var(--muted); font-size:0.95rem; margin-bottom:0.9rem; }
+    .card-actions { display:flex; gap:0.5rem; }
+    .btn { flex:1; padding:0.55rem; border-radius:8px; border:none; font-weight:600; font-size:0.92rem; cursor:pointer; min-height:42px; }
+    .btn-listen { background:var(--primary); color:#fff; }
+    .btn-save { background:#e2e8f0; color:#1e293b; }
+    .btn-save.saved { background:#dcfce7; color:#166534; border:1.5px solid #22c55e; }
+    .help-card { background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; padding:1.1rem; margin-top:1.5rem; }
+    .help-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.7rem; margin-top:0.7rem; }
+    .center-box { background:#fff; padding:0.85rem; border-radius:8px; border:1px solid #fde68a; }
+    .call-link { display:inline-block; margin-top:0.45rem; background:var(--accent); color:#fff; text-decoration:none; padding:0.4rem 0.8rem; border-radius:6px; font-weight:600; font-size:0.88rem; }
+    footer { text-align:center; margin-top:2rem; color:var(--muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">📚 <span id="appTitle">ShikshaSetu Navi Mumbai</span></div>
+    <div class="controls">
+      <button class="lang-btn active" onclick="setLanguage('en', this)">English</button>
+      <button class="lang-btn" onclick="setLanguage('mr', this)">मराठी</button>
+      <button class="lang-btn" onclick="setLanguage('hi', this)">हिंदी</button>
+      <button class="font-btn" onclick="toggleFontSize()">A+</button>
+      <button class="lite-btn" id="liteToggle" onclick="toggleLiteMode()">⚡ Data Saver: OFF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-strip">
+      <span id="statusText">📶 Standard Mode (48 KB) — Works on basic phones</span>
+      <span id="savedCounter">💾 Saved Offline: 0</span>
+    </div>
+
+    <section class="hero">
+      <h1 id="heroHeading">Simple, Free Learning for Every Student in Navi Mumbai</h1>
+      <p id="heroSub">No complicated English. No heavy videos. Switch to your language, listen aloud, or save notes offline.</p>
+    </section>
+
+    <h2 class="section-title" id="lessonsHeading">📖 Easy Study Modules</h2>
+    <div class="grid" id="lessonsContainer"></div>
+
+    <section class="help-card">
+      <h2 id="helpHeading" style="color:#92400e;font-size:1.15rem;">🤝 Need Human Help? Visit a Navi Mumbai Support Desk</h2>
+      <p id="helpSub" style="margin-top:0.3rem;color:#78350f;">Share a phone at home or need help with online forms? Visit our free local centers:</p>
+      <div class="help-grid">
+        <div class="center-box"><strong>📍 Nerul Center</strong><p style="font-size:0.88rem;color:#526071;">Near Nerul Station (W), Sector 20</p><a href="tel:+912200001111" class="call-link" id="callBtn1">📞 Call Help Desk</a></div>
+        <div class="center-box"><strong>📍 Vashi Hub</strong><p style="font-size:0.88rem;color:#526071;">Sector 9, NMMC Library Wing</p><a href="tel:+912200002222" class="call-link" id="callBtn2">📞 Call Help Desk</a></div>
+        <div class="center-box"><strong>📍 Turbhe & Ghansoli</strong><p style="font-size:0.88rem;color:#526071;">Municipal School Room, Sat-Sun</p><a href="tel:+912200003333" class="call-link" id="callBtn3">📞 Call Help Desk</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Digital Accessibility & Inclusive Education Prototype</strong></p>
+    <p>Presented by Team — Terna Engineering College, Nerul, Navi Mumbai</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        appTitle: "ShikshaSetu Navi Mumbai",
+        heroHeading: "Simple, Free Learning for Every Student in Navi Mumbai",
+        heroSub: "No complicated English. No heavy videos. Switch to your language, listen aloud, or save notes offline.",
+        lessonsHeading: "📖 Easy Study Modules",
+        helpHeading: "🤝 Need Human Help? Visit a Navi Mumbai Support Desk",
+        helpSub: "Share a phone at home or need help with online forms? Visit our free local centers:",
+        listen: "🔊 Listen", save: "⬇️ Save Offline", saved: "✅ Saved", call: "📞 Call Help Desk",
+        lessons: [
+          { id: 1, tag: "Digital Basics • 15 KB", banner: "📱 Safe Smartphone & Form Guide", title: "How to Use Online Forms Safely", desc: "Step-by-step guide to filling scholarship and college forms without sharing OTPs." },
+          { id: 2, tag: "Science • 22 KB", banner: "⚡ Solar Energy & Electricity", title: "Understanding Clean Power", desc: "Simple explanation of how solar panels work at home and in schools." },
+          { id: 3, tag: "Career Skills • 18 KB", banner: "💻 Interview & Resume Basics", title: "First Job Preparation", desc: "Short audio-supported lessons to help local students build confidence." }
+        ]
+      },
+      mr: {
+        appTitle: "शिक्षासेतू नवी मुंबई",
+        heroHeading: "नवी मुंबईतील प्रत्येक विद्यार्थ्यासाठी सोपे आणि मोफत शिक्षण",
+        heroSub: "कठीण इंग्रजी नाही. जास्त डेटा लागणारे व्हिडिओ नाहीत. तुमची भाषा निवडा, धडे ऐका किंवा ऑफलाइन सेव्ह करा.",
+        lessonsHeading: "📖 सोपे अभ्यास विभाग",
+        helpHeading: "🤝 मदत हवी आहे? नवी मुंबई मदत केंद्राला भेट द्या",
+        helpSub: "घरात एकच फोन असेल किंवा ऑनलाइन फॉर्म भरण्यास मदत हवी असेल, तर आमच्या केंद्रांवर या:",
+        listen: "🔊 ऐका", save: "⬇️ ऑफलाइन सेव्ह", saved: "✅ सेव्ह केले", call: "📞 मदत केंद्राशी बोला",
+        lessons: [
+          { id: 1, tag: "डिजिटल माहिती • 15 KB", banner: "📱 सुरक्षित स्मार्टफोन आणि फॉर्म", title: "ऑनलाइन फॉर्म सुरक्षितपणे कसे भरावेत", desc: "OTP शेअर न करता शिष्यवृत्ती व कॉलेजचे फॉर्म भरण्याची सोपी माहिती." },
+          { id: 2, tag: "विज्ञान • 22 KB", banner: "⚡ सौर ऊर्जा आणि वीज बचत", title: "सौर ऊर्जा कशी काम करते?", desc: "घरावर आणि शाळांमध्ये सोलर पॅनेलद्वारे वीज कशी तयार होते याची सोपी माहिती." },
+          { id: 3, tag: "कौशल्य विकास • 18 KB", banner: "💻 मुलाखत आणि संवाद कौशल्य", title: "पहिल्या नोकरीची तयारी", desc: "मराठी माध्यमाच्या विद्यार्थ्यांचा आत्मविश्वास वाढवण्यासाठी उपयुक्त धडे." }
+        ]
+      },
+      hi: {
+        appTitle: "शिक्षासेतु नवी मुंबई",
+        heroHeading: "नवी मुंबई के हर छात्र के लिए आसान और मुफ्त पढ़ाई",
+        heroSub: "न कठिन अंग्रेजी, न भारी वीडियो। अपनी भाषा चुनें, पाठ को सुनें, या बिना इंटरनेट पढ़ने के लिए सेव करें।",
+        lessonsHeading: "📖 आसान अध्ययन मॉड्यूल",
+        helpHeading: "🤝 मदद चाहिए? नवी मुंबई सहायता केंद्र पर आएं",
+        helpSub: "घर में एक ही फोन है या ऑनलाइन फॉर्म भरने में मदद चाहिए? हमारे केंद्रों पर संपर्क करें:",
+        listen: "🔊 सुनें", save: "⬇️ ऑफलाइन सेव", saved: "✅ सेव हो गया", call: "📞 सहायता केंद्र कॉल",
+        lessons: [
+          { id: 1, tag: "डिजिटल ज्ञान • 15 KB", banner: "📱 सुरक्षित मोबाइल और फॉर्म गाइड", title: "ऑनलाइन फॉर्म सुरक्षित रूप से कैसे भरें", desc: "बिना OTP बताए छात्रवृत्ति और कॉलेज फॉर्म भरने की आसान जानकारी।" },
+          { id: 2, tag: "विज्ञान • 22 KB", banner: "⚡ सौर ऊर्जा और बिजली", title: "सोलर पैनल कैसे काम करता है?", desc: "घरों और स्कूलों में सूरज की रोशनी से बिजली बनने की प्रक्रिया सरल शब्दों में।" },
