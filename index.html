@@ -1,305 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="ShikshaSetu Navi Mumbai — inclusive learning, offline notes and digital accessibility resources.">
   <title>ShikshaSetu Navi Mumbai</title>
   <style>
-    :root { --bg:#f4f7fb; --card:#fff; --primary:#14365d; --accent:#0f8a7b; --highlight:#e69d24; --text:#1b2430; --muted:#526071; --border:#d9e2ec; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:2.5rem; }
-    body.lite-mode { background:#fff; }
-    body.lite-mode .media-box { display:none !important; }
-    body.lite-mode .card, body.lite-mode .box { box-shadow:none; border:2px solid #1b2430; }
-    .top-bar { background:var(--primary); color:#fff; padding:0.75rem 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; position:sticky; top:0; z-index:10; }
-    .brand { font-weight:700; font-size:1.1rem; }
-    .controls { display:flex; flex-wrap:wrap; gap:0.4rem; }
-    .lang-btn,.lite-btn,.font-btn { border:1.5px solid rgba(255,255,255,0.4); background:rgba(255,255,255,0.12); color:#fff; padding:0.4rem 0.75rem; border-radius:6px; font-size:0.9rem; font-weight:600; cursor:pointer; }
-    .lang-btn.active { background:var(--highlight); color:#111; border-color:var(--highlight); }
-    .lite-btn.active { background:#22c55e; color:#092211; border-color:#22c55e; }
-    .container { max-width:920px; margin:0 auto; padding:1rem; }
-    .status-strip { background:#e6f4f1; border-left:5px solid var(--accent); padding:0.7rem 0.9rem; border-radius:6px; margin-bottom:1rem; font-size:0.9rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
-    .box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.15rem; margin-bottom:1.25rem; }
-    .hero h1 { font-size:1.45rem; color:var(--primary); margin-bottom:0.35rem; }
-    .hero p { color:var(--muted); font-size:0.98rem; }
-    .search-row { display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap; }
-    input, textarea { width:100%; padding:0.65rem 0.8rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
-    .search-row input { flex:1; min-width:200px; }
-    .section-title { font-size:1.18rem; color:var(--primary); margin:1.25rem 0 0.7rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; }
-    .media-box { background:linear-gradient(135deg,#1d4ed8,#0f8a7b); color:#fff; padding:0.95rem; border-radius:8px; margin-bottom:0.75rem; text-align:center; font-weight:600; }
-    .badge { display:inline-block; background:#eef2ff; color:#1e40af; font-size:0.78rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:99px; margin-bottom:0.4rem; width:fit-content; }
-    .card h3 { font-size:1.08rem; margin-bottom:0.3rem; }
-    .card p { color:var(--muted); font-size:0.93rem; margin-bottom:0.85rem; }
-    .actions { display:flex; gap:0.5rem; flex-wrap:wrap; }
-    .btn { flex:1; padding:0.55rem 0.75rem; border-radius:8px; border:none; font-weight:600; font-size:0.9rem; cursor:pointer; text-align:center; text-decoration:none; }
-    .btn-primary { background:var(--primary); color:#fff; }
-    .btn-accent { background:var(--accent); color:#fff; }
-    .btn-yt { background:#dc2626; color:#fff; }
-    .btn-save { background:#e2e8f0; color:#1e293b; }
-    .btn-save.saved { background:#dcfce7; color:#166534; border:1.5px solid #22c55e; }
-    .note-form { display:flex; flex-direction:column; gap:0.6rem; margin-top:0.6rem; }
-    .note-item { background:#f8fafc; border:1px solid #e2e8f0; padding:0.85rem; border-radius:8px; margin-top:0.65rem; }
-    .yt-alert { padding:0.75rem; border-radius:8px; font-size:0.9rem; margin-top:0.75rem; }
-    .help-card { background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; padding:1.1rem; margin-top:1.5rem; }
-    .help-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.7rem; margin-top:0.7rem; }
-    .center-box { background:#fff; padding:0.85rem; border-radius:8px; border:1px solid #fde68a; }
-    footer { text-align:center; margin-top:2rem; color:var(--muted); font-size:0.88rem; }
+    :root{color-scheme:dark;--bg:#0f172a;--panel:#1e293b;--panel2:#263449;--text:#f8fafc;--muted:#b6c2d2;--primary:#6366f1;--accent:#10b981;--border:#3b4a60;--danger:#ef4444;--shadow:0 16px 38px #02061755;font-size:16px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,textarea{font:inherit}button{cursor:pointer}a{color:#a5b4fc}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+    .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:10px;z-index:99}.skip:focus{left:8px}.topbar{position:sticky;top:0;z-index:20;background:#0f172aee;backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}.nav{max-width:1160px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#818cf8);display:grid;place-items:center;font-size:20px}.tools,.langs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.pill, .btn,.tab{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:650}.pill[aria-pressed="true"]{border-color:var(--accent);color:#6ee7b7}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.green{background:var(--accent);border-color:var(--accent);color:#052e25}.btn.small{padding:6px 10px;font-size:.9rem}.wrap{max-width:1160px;margin:auto;padding:26px 20px 60px}.hero{padding:34px clamp(20px,5vw,54px);border:1px solid #64748b55;border-radius:26px;background:radial-gradient(circle at 85% 15%,#6366f155,transparent 34%),linear-gradient(135deg,#1e293b,#172554);box-shadow:var(--shadow)}.eyebrow{color:#a5b4fc;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:10px 0}.hero p{max-width:720px;color:#dbeafe}.searchrow{display:flex;gap:10px;max-width:760px;margin-top:22px}.searchrow input{flex:1;min-width:0}.field{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#0b1222;color:var(--text)}.data-banner{margin:18px 0;padding:10px 14px;border-radius:12px;background:#064e3b66;border:1px solid #10b98166;color:#a7f3d0;font-size:.92rem}.tabs{display:flex;gap:8px;overflow:auto;padding:18px 0 10px;scrollbar-width:thin}.tab{white-space:nowrap}.tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary)}.section{margin-top:24px}.section h2{font-size:1.55rem;margin:0 0 6px}.sub{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(min(100%,270px),1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{color:var(--muted);margin:0 0 14px}.card .actions{display:flex;gap:8px;flex-wrap:wrap}.tag{display:inline-block;font-size:.75rem;color:#a5b4fc;background:#312e8155;border:1px solid #6366f155;padding:3px 8px;border-radius:99px;margin-bottom:9px}.hidden{display:none!important}.lecture{margin-top:16px;border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:18px}.lecture iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12px}.note-form{display:grid;gap:10px;max-width:760px}.note-form textarea{min-height:120px;resize:vertical}.notes{display:grid;gap:12px;margin-top:18px}.note{background:var(--panel2);padding:15px;border:1px solid var(--border);border-radius:14px}.note h3{margin:0 0 5px}.note p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.quiz-q{padding:15px 0;border-bottom:1px solid var(--border)}.answers{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.answer{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)}.answer.correct{background:#064e3b;border-color:#10b981;color:#d1fae5}.answer.wrong{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}.feedback{min-height:1.5em;font-weight:700;margin-top:7px}.support a{text-decoration:none}.support .phone{display:inline-block;margin-top:8px}.footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}.lite{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f1f5f9;--text:#000;--muted:#303030;--primary:#312e81;--accent:#065f46;--border:#111;--shadow:none;background:#fff;color:#000}.lite .topbar{background:#fff}.lite .hero{background:#fff;border:2px solid #000}.lite .hero p,.lite .card p,.lite .sub,.lite .note p{color:#222}.lite .field{background:#fff;color:#000;border:2px solid #111}.lite .data-banner{background:#ecfdf5;color:#064e3b;border:2px solid #065f46}.lite .tag{color:#111;background:#eee;border-color:#111}.lite .logo{background:#111;color:#fff}.lite .btn.primary,.lite .tab[aria-selected="true"]{background:#111;color:#fff;border-color:#111}.lite .btn.green{background:#065f46;color:#fff}.lite .answer{background:#fff;color:#000;border:1px solid #111}.lite .answer.correct{background:#d1fae5;color:#064e3b}.lite .answer.wrong{background:#fee2e2;color:#7f1d1d}
+    @media(max-width:650px){.nav{align-items:flex-start}.tools{width:100%}.searchrow{flex-direction:column}.searchrow .btn{width:100%}.wrap{padding:18px 14px 44px}.hero{padding:26px 20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="brand">📚 <span id="appTitle">ShikshaSetu Navi Mumbai</span></div>
-    <div class="controls">
-      <button class="lang-btn active" onclick="setLanguage('en', this)">English</button>
-      <button class="lang-btn" onclick="setLanguage('mr', this)">मराठी</button>
-      <button class="lang-btn" onclick="setLanguage('hi', this)">हिंदी</button>
-      <button class="font-btn" onclick="toggleFontSize()">A+</button>
-      <button class="lite-btn" id="liteToggle" onclick="toggleLiteMode()">⚡ Data Saver: OFF</button>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar"><nav class="nav" aria-label="Main navigation">
+    <div class="brand"><div class="logo" aria-hidden="true">शि</div><span>ShikshaSetu <span style="color:#a5b4fc">Navi Mumbai</span></span></div>
+    <div class="tools">
+      <div class="langs" aria-label="Choose language"><button class="pill" data-lang="en" aria-pressed="true">English</button><button class="pill" data-lang="mr" aria-pressed="false">मराठी</button><button class="pill" data-lang="hi" aria-pressed="false">हिंदी</button></div>
+      <button id="liteToggle" class="pill" aria-pressed="false">◐ Lite Mode: Off</button>
+      <button id="textToggle" class="pill" aria-pressed="false" aria-label="Increase text size">A+</button>
     </div>
-  </header>
-
-  <main class="container">
-    <div class="status-strip">
-      <span id="statusText">📶 Standard Mode (48 KB) — Works on basic phones</span>
-      <span id="savedCounter">💾 Saved Offline: 0</span>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="eyebrow" data-i18n="eyebrow">Inclusive learning • Digital accessibility</div>
+      <h1 id="heroTitle" data-i18n="heroTitle">Learning without barriers.</h1>
+      <p data-i18n="heroText">A student-friendly learning hub with accessible study modules, offline notes, quick practice and local support information for Navi Mumbai.</p>
+      <div class="searchrow"><input id="topicSearch" class="field" type="search" placeholder="Search topics (e.g. cyber safety, screen reader)…" aria-label="Search study topics"><button id="findLecture" class="btn primary" data-i18n="findLecture">Find My Lecture</button></div>
+    </section>
+    <div id="dataBanner" class="data-banner" role="status" aria-live="polite">● Standard mode active · Illustrative page estimate: 120 KB (excluding optional video)</div>
+    <div class="tabs" role="tablist" aria-label="Learning sections">
+      <button class="tab" role="tab" aria-selected="true" data-tab="study" data-i18n="tabStudy">Study Modules</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="notes" data-i18n="tabNotes">Offline Notes Vault</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="quiz" data-i18n="tabQuiz">Practice Quiz</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="help" data-i18n="tabHelp">Navi Mumbai Help Desks</button>
     </div>
 
-    <section class="box hero">
-      <h1 id="heroHeading">Simple, Free Learning for Every Student in Navi Mumbai</h1>
-      <p id="heroSub">Search any topic for lectures, switch to your language, listen aloud, or store your own notes offline.</p>
-      <div class="search-row">
-        <input type="text" id="topicInput" placeholder="Search topic (e.g., Solar Energy, Python, Scholarship)..." oninput="renderLessons()" />
-        <button class="btn btn-yt" style="flex:0 0 auto;" onclick="searchYouTube()">▶ Find Video Lecture</button>
+    <section id="study" class="section tab-panel" role="tabpanel">
+      <h2 data-i18n="studyTitle">Study Modules</h2><p class="sub" data-i18n="studySub">Short lessons designed for inclusive, mobile-friendly learning.</p>
+      <div id="lessonGrid" class="grid">
+        <article class="card lesson" data-keywords="digital accessibility inclusive education wcag contrast captions"><span class="tag" data-i18n="tagAccess">Accessibility</span><h3 data-i18n="lesson1Title">Digital Accessibility Basics</h3><p data-i18n="lesson1Text">Make websites usable with clear structure, keyboard access, readable contrast, captions and meaningful image descriptions.</p><div class="actions"><button class="btn small listen" data-lesson="1" data-i18n="listen">🔊 Listen</button><button class="btn small primary lecture-link" data-topic="digital accessibility basics" data-i18n="openLecture">Find lecture</button></div></article>
+        <article class="card lesson" data-keywords="screen reader assistive technology keyboard navigation blind low vision"><span class="tag" data-i18n="tagTools">Assistive technology</span><h3 data-i18n="lesson2Title">Screen Readers & Keyboard Skills</h3><p data-i18n="lesson2Text">Explore how screen readers announce page content and how keyboard users navigate links, forms and controls.</p><div class="actions"><button class="btn small listen" data-lesson="2" data-i18n="listen">🔊 Listen</button><button class="btn small primary lecture-link" data-topic="screen readers keyboard navigation" data-i18n="openLecture">Find lecture</button></div></article>
+        <article class="card lesson" data-keywords="cyber safety password privacy phishing digital safety"><span class="tag" data-i18n="tagSafety">Digital safety</span><h3 data-i18n="lesson3Title">Cyber Safety for Students</h3><p data-i18n="lesson3Text">Use unique passwords, enable two-step verification, protect personal information and verify suspicious messages.</p><div class="actions"><button class="btn small listen" data-lesson="3" data-i18n="listen">🔊 Listen</button><button class="btn small primary lecture-link" data-topic="cyber safety for students" data-i18n="openLecture">Find lecture</button></div></article>
+        <article class="card lesson" data-keywords="inclusive education universal design learning UDL captions flexible assessment"><span class="tag" data-i18n="tagInclusive">Inclusive education</span><h3 data-i18n="lesson4Title">Universal Design for Learning</h3><p data-i18n="lesson4Text">Offer multiple ways to access information, express learning and stay engaged so more learners can participate.</p><div class="actions"><button class="btn small listen" data-lesson="4" data-i18n="listen">🔊 Listen</button><button class="btn small primary lecture-link" data-topic="universal design for learning" data-i18n="openLecture">Find lecture</button></div></article>
       </div>
-      <div id="ytResultBox"></div>
+      <div id="noResults" class="card hidden" role="status" data-i18n="noResults">No matching lessons. Try another keyword.</div>
+      <div id="lectureBox" class="lecture hidden" aria-live="polite"><h3 id="lectureTitle" data-i18n="lectureHeading">Lecture finder</h3><p id="lectureInfo" class="sub">Choose a topic to find a related lecture.</p><a id="youtubeSearch" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=digital+accessibility">Search YouTube</a><div id="videoArea"></div></div>
     </section>
 
-    <h2 class="section-title" id="lessonsHeading">📖 Easy Study Modules</h2>
-    <div class="grid" id="lessonsContainer"></div>
-
-    <section class="box" style="margin-top:1.5rem;">
-      <h2 class="section-title" style="margin-top:0;" id="notesHeading">📝 My Offline Notes (Stored on Device)</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">Write important points here—they stay saved on your phone even without internet.</p>
-      <div class="note-form">
-        <input type="text" id="noteTitle" placeholder="Note Subject / Title (e.g., Physics Chapter 1)" />
-        <textarea id="noteBody" rows="2" placeholder="Write your study note here..."></textarea>
-        <button class="btn btn-accent" onclick="addCustomNote()">➕ Save Note Offline</button>
-      </div>
-      <div id="customNotesList"></div>
+    <section id="notes" class="section tab-panel hidden" role="tabpanel">
+      <h2 data-i18n="notesTitle">Offline Notes Vault</h2><p class="sub" data-i18n="notesSub">Your notes stay in this browser on this device using localStorage.</p>
+      <form id="noteForm" class="note-form"><label for="noteTitle" data-i18n="subjectLabel">Subject title</label><input id="noteTitle" class="field" maxlength="80" required placeholder="e.g. Web Accessibility"><label for="noteBody" data-i18n="noteLabel">Your notes</label><textarea id="noteBody" class="field" maxlength="5000" required placeholder="Write or paste your study notes here…"></textarea><button class="btn green" type="submit" data-i18n="saveNote">Save note</button></form>
+      <div id="notesList" class="notes" aria-live="polite"></div>
     </section>
 
-    <section class="help-card">
-      <h2 id="helpHeading" style="color:#92400e;font-size:1.15rem;">🤝 Need Human Help? Visit a Navi Mumbai Support Desk</h2>
-      <p id="helpSub" style="margin-top:0.3rem;color:#78350f;">Share a phone at home or need help with online forms? Visit our free local centers:</p>
-      <div class="help-grid">
-        <div class="center-box"><strong>📍 Nerul Center</strong><p style="font-size:0.88rem;color:#526071;">Near Nerul Station (W), Sector 20</p><a href="tel:+912200001111" class="btn btn-accent" style="display:inline-block;margin-top:0.4rem;">📞 Call Help Desk</a></div>
-        <div class="center-box"><strong>📍 Vashi Hub</strong><p style="font-size:0.88rem;color:#526071;">Sector 9, NMMC Library Wing</p><a href="tel:+912200002222" class="btn btn-accent" style="display:inline-block;margin-top:0.4rem;">📞 Call Help Desk</a></div>
-        <div class="center-box"><strong>📍 Turbhe & Ghansoli</strong><p style="font-size:0.88rem;color:#526071;">Municipal School Room, Sat-Sun</p><a href="tel:+912200003333" class="btn btn-accent" style="display:inline-block;margin-top:0.4rem;">📞 Call Help Desk</a></div>
+    <section id="quiz" class="section tab-panel hidden" role="tabpanel">
+      <h2 data-i18n="quizTitle">Practice Quiz</h2><p class="sub" data-i18n="quizSub">Choose an answer. Feedback appears immediately.</p>
+      <div class="card" id="quizCard">
+        <div class="quiz-q" data-question="0"><h3 data-i18n="q1">1. Which password practice is safest?</h3><div class="answers"><button class="answer" data-correct="false" data-i18n="q1a">Reuse one easy password</button><button class="answer" data-correct="true" data-i18n="q1b">Use a unique, strong password</button><button class="answer" data-correct="false" data-i18n="q1c">Share passwords with friends</button></div><div class="feedback" aria-live="polite"></div></div>
+        <div class="quiz-q" data-question="1"><h3 data-i18n="q2">2. What helps make a video accessible?</h3><div class="answers"><button class="answer" data-correct="true" data-i18n="q2a">Accurate captions</button><button class="answer" data-correct="false" data-i18n="q2b">Fast flashing effects</button><button class="answer" data-correct="false" data-i18n="q2c">Audio only, without transcript</button></div><div class="feedback" aria-live="polite"></div></div>
+        <div class="quiz-q" data-question="2"><h3 data-i18n="q3">3. What is a good response to a suspicious link?</h3><div class="answers"><button class="answer" data-correct="false" data-i18n="q3a">Click it to check</button><button class="answer" data-correct="false" data-i18n="q3b">Forward it to everyone</button><button class="answer" data-correct="true" data-i18n="q3c">Do not open it; verify the sender</button></div><div class="feedback" aria-live="polite"></div></div>
+        <p id="score" class="sub" aria-live="polite">Score: 0 / 3</p><button id="resetQuiz" class="btn small" data-i18n="resetQuiz">Reset quiz</button>
       </div>
     </section>
+
+    <section id="help" class="section tab-panel hidden" role="tabpanel">
+      <h2 data-i18n="helpTitle">Navi Mumbai Local Support Desks</h2><p class="sub" data-i18n="helpSub">Call ahead to confirm current services, timings and accessibility arrangements.</p>
+      <div class="grid support">
+        <article class="card"><span class="tag">Nerul</span><h3 data-i18n="nerulTitle">Terna Engineering College – Student Support</h3><p data-i18n="nerulText">For campus guidance, ask the college reception to connect you with the appropriate student support office.</p><a class="btn small phone" href="tel:+912261115444">Call: 022-61115444</a><p class="sub" style="font-size:.78rem" data-i18n="verifyPhone">Please verify this contact before relying on it.</p></article>
+        <article class="card"><span class="tag">Vashi</span><h3 data-i18n="vashiTitle">Navi Mumbai Municipal Support</h3><p data-i18n="vashiText">For civic or community-service guidance, contact the Vashi ward office and ask for the relevant department.</p><a class="btn small phone" href="tel:02227655370">Call: 022-27655370</a><p class="sub" style="font-size:.78rem" data-i18n="verifyPhone">Please verify this contact before relying on it.</p></article>
+        <article class="card"><span class="tag">Turbhe / Ghansoli</span><h3 data-i18n="turbheTitle">Community Help & Guidance</h3><p data-i18n="turbheText">Contact the Turbhe ward office, or ask it to direct you to the Ghansoli ward office for local public-service referrals.</p><a class="btn small phone" href="tel:02227754061">Call: 022-27754061 (Turbhe)</a><p class="sub" style="font-size:.78rem" data-i18n="verifyPhone">Please verify this contact before relying on it.</p></article>
+      </div>
+      <p class="sub" style="margin-top:14px" data-i18n="helpDisclaimer">Prototype note: these are college/ward-office contact routes, not dedicated accessibility centres. Turbhe and Ghansoli have separate ward offices; verify current numbers and services before your college submission.</p>
+    </section>
+    <footer class="footer"><strong>ShikshaSetu Navi Mumbai</strong> · <span data-i18n="footerText">College project prototype · Terna Engineering College, Nerul · Digital Accessibility and Inclusive Education</span><br><span data-i18n="privacyText">Notes are stored locally in your browser. Clearing browser data may remove them.</span></footer>
   </main>
+<script>
+'use strict';
+const translations={
+ en:{eyebrow:'Inclusive learning • Digital accessibility',heroTitle:'Learning without barriers.',heroText:'A student-friendly learning hub with accessible study modules, offline notes, quick practice and local support information for Navi Mumbai.',findLecture:'Find My Lecture',tabStudy:'Study Modules',tabNotes:'Offline Notes Vault',tabQuiz:'Practice Quiz',tabHelp:'Navi Mumbai Help Desks',studyTitle:'Study Modules',studySub:'Short lessons designed for inclusive, mobile-friendly learning.',tagAccess:'Accessibility',lesson1Title:'Digital Accessibility Basics',lesson1Text:'Make websites usable with clear structure, keyboard access, readable contrast, captions and meaningful image descriptions.',tagTools:'Assistive technology',lesson2Title:'Screen Readers & Keyboard Skills',lesson2Text:'Explore how screen readers announce page content and how keyboard users navigate links, forms and controls.',tagSafety:'Digital safety',lesson3Title:'Cyber Safety for Students',lesson3Text:'Use unique passwords, enable two-step verification, protect personal information and verify suspicious messages.',tagInclusive:'Inclusive education',lesson4Title:'Universal Design for Learning',lesson4Text:'Offer multiple ways to access information, express learning and stay engaged so more learners can participate.',listen:'🔊 Listen',openLecture:'Find lecture',noResults:'No matching lessons. Try another keyword.',lectureHeading:'Lecture finder',searchPlaceholder:'Search topics (e.g. cyber safety, screen reader)…',lectureReady:'Related YouTube results for:',notesTitle:'Offline Notes Vault',notesSub:'Your notes stay in this browser on this device using localStorage.',subjectLabel:'Subject title',noteLabel:'Your notes',saveNote:'Save note',titlePlaceholder:'e.g. Web Accessibility',bodyPlaceholder:'Write or paste your study notes here…',emptyNotes:'No notes saved yet.',speakNote:'🔊 Listen',deleteNote:'Delete',quizTitle:'Practice Quiz',quizSub:'Choose an answer. Feedback appears immediately.',q1:'1. Which password practice is safest?',q1a:'Reuse one easy password',q1b:'Use a unique, strong password',q1c:'Share passwords with friends',q2:'2. What helps make a video accessible?',q2a:'Accurate captions',q2b:'Fast flashing effects',q2c:'Audio only, without transcript',q3:'3. What is a good response to a suspicious link?',q3a:'Click it to check',q3b:'Forward it to everyone',q3c:'Do not open it; verify the sender',correct:'Correct!',wrong:'Not quite. Try again.',score:'Score:',resetQuiz:'Reset quiz',helpTitle:'Navi Mumbai Local Support Desks',helpSub:'Call ahead to confirm current services, timings and accessibility arrangements.',nerulTitle:'Terna Engineering College – Student Support',nerulText:'For campus guidance, ask the college reception to connect you with the appropriate student support office.',vashiTitle:'Navi Mumbai Municipal Support',vashiText:'For civic or community-service guidance, contact the Vashi ward office and ask for the relevant department.',turbheTitle:'Community Help & Guidance',turbheText:'Contact the Turbhe ward office, or ask it to direct you to the Ghansoli ward office for local public-service referrals.',verifyPhone:'Please verify this contact before relying on it.',helpDisclaimer:'Prototype note: these are college/ward-office contact routes, not dedicated accessibility centres. Turbhe and Ghansoli have separate ward offices; verify current numbers and services before your college submission.',footerText:'College project prototype · Terna Engineering College, Nerul · Digital Accessibility and Inclusive Education',privacyText:'Notes are stored locally in your browser. Clearing browser data may remove them.',standardBanner:'● Standard mode active · Illustrative page estimate: 120 KB (excluding optional video)',liteBanner:'● Lite Mode active · Illustrative page estimate: 9 KB · Videos paused',liteOn:'◐ Lite Mode: On',liteOff:'◐ Lite Mode: Off',searchYouTube:'Search YouTube',saved:'Note saved on this device.',deleted:'Note deleted.',emptyTitle:'Please enter a subject title and note.'},
+ mr:{eyebrow:'समावेशक शिक्षण • डिजिटल सुलभता',heroTitle:'अडथळ्यांशिवाय शिक्षण.',heroText:'नवी मुंबईतील विद्यार्थ्यांसाठी सुलभ अभ्यास विभाग, ऑफलाइन नोट्स, सराव आणि स्थानिक मदतीची माहिती देणारे व्यासपीठ.',findLecture:'माझे व्याख्यान शोधा',tabStudy:'अभ्यास विभाग',tabNotes:'ऑफलाइन नोट्स',tabQuiz:'सराव प्रश्नमंजुषा',tabHelp:'नवी मुंबई मदत केंद्रे',studyTitle:'अभ्यास विभाग',studySub:'समावेशक आणि मोबाईलसाठी सोपे छोटे धडे.',tagAccess:'सुलभता',lesson1Title:'डिजिटल सुलभतेची मूलतत्त्वे',lesson1Text:'स्पष्ट रचना, कीबोर्ड वापर, वाचनीय रंग-विरोध, कॅप्शन्स आणि अर्थपूर्ण चित्र-वर्णन वापरून वेबसाइट सुलभ करा.',tagTools:'सहाय्यक तंत्रज्ञान',lesson2Title:'स्क्रीन रीडर आणि कीबोर्ड कौशल्ये',lesson2Text:'स्क्रीन रीडर पानावरील मजकूर कसा वाचतात आणि कीबोर्डने दुवे व फॉर्म कसे वापरतात ते जाणून घ्या.',tagSafety:'डिजिटल सुरक्षा',lesson3Title:'विद्यार्थ्यांसाठी सायबर सुरक्षा',lesson3Text:'वेगळे मजबूत पासवर्ड वापरा, द्वि-स्तरीय पडताळणी सुरू करा आणि संशयास्पद संदेश तपासा.',tagInclusive:'समावेशक शिक्षण',lesson4Title:'शिकण्यासाठी सार्वत्रिक रचना',lesson4Text:'माहिती समजून घेण्यासाठी, शिकलेले व्यक्त करण्यासाठी आणि सहभागी राहण्यासाठी विविध पर्याय द्या.',listen:'🔊 ऐका',openLecture:'व्याख्यान शोधा',noResults:'जुळणारे धडे सापडले नाहीत. दुसरा शब्द वापरा.',lectureHeading:'व्याख्यान शोधक',searchPlaceholder:'विषय शोधा (उदा. सायबर सुरक्षा)…',lectureReady:'संबंधित YouTube परिणाम:',notesTitle:'ऑफलाइन नोट्स',notesSub:'तुमच्या नोट्स या उपकरणावरील या ब्राउझरमध्ये localStorage वापरून जतन होतात.',subjectLabel:'विषयाचे शीर्षक',noteLabel:'तुमच्या नोट्स',saveNote:'नोट जतन करा',titlePlaceholder:'उदा. वेब सुलभता',bodyPlaceholder:'अभ्यासाच्या नोट्स येथे लिहा…',emptyNotes:'अजून नोट्स जतन केलेल्या नाहीत.',speakNote:'🔊 ऐका',deleteNote:'हटवा',quizTitle:'सराव प्रश्नमंजुषा',quizSub:'उत्तर निवडा. लगेच अभिप्राय मिळेल.',q1:'१. सर्वात सुरक्षित पासवर्ड पद्धत कोणती?',q1a:'एकच सोपा पासवर्ड पुन्हा वापरणे',q1b:'वेगळा आणि मजबूत पासवर्ड वापरणे',q1c:'मित्रांसोबत पासवर्ड शेअर करणे',q2:'२. व्हिडिओ अधिक सुलभ कशामुळे होतो?',q2a:'अचूक कॅप्शन्स',q2b:'वेगाने चमकणारे परिणाम',q2c:'लिखित मजकूराशिवाय फक्त ऑडिओ',q3:'३. संशयास्पद दुव्याबाबत काय करावे?',q3a:'तपासण्यासाठी उघडा',q3b:'सर्वांना पाठवा',q3c:'उघडू नका; पाठवणाऱ्याची खात्री करा',correct:'बरोबर!',wrong:'हे योग्य नाही. पुन्हा प्रयत्न करा.',score:'गुण:',resetQuiz:'प्रश्नमंजुषा पुन्हा सुरू करा',helpTitle:'नवी मुंबई स्थानिक मदत केंद्रे',helpSub:'सेवा, वेळा आणि सुलभतेची व्यवस्था आधी फोन करून तपासा.',nerulTitle:'तेरणा अभियांत्रिकी महाविद्यालय – विद्यार्थी मदत',nerulText:'महाविद्यालयीन मार्गदर्शनासाठी रिसेप्शनला योग्य विद्यार्थी मदत कार्यालयाशी जोडण्यास सांगा.',vashiTitle:'नवी मुंबई महानगरपालिका मदत',vashiText:'नागरी किंवा समुदाय सेवेसाठी महानगरपालिका हेल्पलाइनवर संपर्क करून वाशी केंद्राबद्दल विचारा.',turbheTitle:'समुदाय मदत आणि मार्गदर्शन',turbheText:'स्थानिक नागरी कार्यालयाकडे शिक्षण, दिव्यांग सहाय्य किंवा सार्वजनिक सेवांबद्दल माहिती विचारा.',verifyPhone:'वापरण्यापूर्वी कृपया हा संपर्क तपासा.',helpDisclaimer:'प्रोटोटाइप सूचना: हे सामान्य संपर्क मार्ग आहेत; समर्पित सुलभता केंद्रे म्हणून पडताळलेले नाहीत. प्रकल्प सादर करण्यापूर्वी क्रमांक आणि सेवा तपासा.',footerText:'महाविद्यालयीन प्रकल्प नमुना · तेरणा अभियांत्रिकी महाविद्यालय, नेरूळ · डिजिटल सुलभता आणि समावेशक शिक्षण',privacyText:'नोट्स ब्राउझरमध्ये स्थानिकरीत्या साठवल्या जातात. ब्राउझर डेटा साफ केल्यास त्या हटू शकतात.',standardBanner:'● सामान्य मोड सुरू · अंदाजे पेज डेटा: 120 KB (व्हिडिओ वगळून)',liteBanner:'● Lite मोड सुरू · अंदाजे पेज डेटा: 9 KB · व्हिडिओ थांबवले',liteOn:'◐ Lite मोड: सुरू',liteOff:'◐ Lite मोड: बंद',searchYouTube:'YouTube वर शोधा',saved:'नोट या उपकरणावर जतन झाली.',deleted:'नोट हटवली.',emptyTitle:'कृपया विषयाचे शीर्षक आणि नोट लिहा.'},
+ hi:{eyebrow:'समावेशी शिक्षा • डिजिटल सुगम्यता',heroTitle:'बिना बाधा के सीखें।',heroText:'नवी मुंबई के विद्यार्थियों के लिए सुलभ अध्ययन मॉड्यूल, ऑफलाइन नोट्स, अभ्यास और स्थानीय सहायता की जानकारी वाला मंच।',findLecture:'मेरा व्याख्यान खोजें',tabStudy:'अध्ययन मॉड्यूल',tabNotes:'ऑफलाइन नोट्स',tabQuiz:'अभ्यास प्रश्नोत्तरी',tabHelp:'नवी मुंबई सहायता केंद्र',studyTitle:'अध्ययन मॉड्यूल',studySub:'समावेशी और मोबाइल-अनुकूल छोटे पाठ।',tagAccess:'सुगम्यता',lesson1Title:'डिजिटल सुगम्यता की मूल बातें',lesson1Text:'स्पष्ट संरचना, कीबोर्ड उपयोग, पढ़ने योग्य कंट्रास्ट, कैप्शन और सार्थक चित्र-विवरण से वेबसाइट को उपयोगी बनाएँ।',tagTools:'सहायक तकनीक',lesson2Title:'स्क्रीन रीडर और कीबोर्ड कौशल',lesson2Text:'जानें कि स्क्रीन रीडर पेज की सामग्री कैसे पढ़ते हैं और कीबोर्ड से लिंक व फ़ॉर्म कैसे चलाते हैं।',tagSafety:'डिजिटल सुरक्षा',lesson3Title:'विद्यार्थियों के लिए साइबर सुरक्षा',lesson3Text:'अलग मजबूत पासवर्ड रखें, दो-चरणीय सत्यापन चालू करें और संदिग्ध संदेशों की जाँच करें।',tagInclusive:'समावेशी शिक्षा',lesson4Title:'सीखने के लिए सार्वभौमिक डिज़ाइन',lesson4Text:'जानकारी पाने, सीख व्यक्त करने और जुड़े रहने के कई तरीके दें ताकि अधिक विद्यार्थी भाग ले सकें।',listen:'🔊 सुनें',openLecture:'व्याख्यान खोजें',noResults:'कोई पाठ नहीं मिला। दूसरा शब्द आज़माएँ।',lectureHeading:'व्याख्यान खोजक',searchPlaceholder:'विषय खोजें (जैसे साइबर सुरक्षा)…',lectureReady:'संबंधित YouTube परिणाम:',notesTitle:'ऑफलाइन नोट्स',notesSub:'आपके नोट्स इस डिवाइस के इसी ब्राउज़र में localStorage से सहेजे जाते हैं।',subjectLabel:'विषय का शीर्षक',noteLabel:'आपके नोट्स',saveNote:'नोट सहेजें',titlePlaceholder:'जैसे वेब सुगम्यता',bodyPlaceholder:'अपने अध्ययन नोट्स यहाँ लिखें…',emptyNotes:'अभी कोई नोट नहीं है।',speakNote:'🔊 सुनें',deleteNote:'हटाएँ',quizTitle:'अभ्यास प्रश्नोत्तरी',quizSub:'उत्तर चुनें। तुरंत प्रतिक्रिया मिलेगी।',q1:'1. पासवर्ड का सबसे सुरक्षित तरीका कौन-सा है?',q1a:'एक आसान पासवर्ड बार-बार उपयोग करना',q1b:'अलग और मजबूत पासवर्ड रखना',q1c:'दोस्तों से पासवर्ड साझा करना',q2:'2. वीडियो को सुलभ बनाने में क्या मदद करता है?',q2a:'सटीक कैप्शन',q2b:'तेज़ चमकते प्रभाव',q2c:'ट्रांसक्रिप्ट के बिना केवल ऑडियो',q3:'3. संदिग्ध लिंक मिलने पर क्या करें?',q3a:'जाँचने के लिए क्लिक करें',q3b:'सबको भेज दें',q3c:'न खोलें; भेजने वाले की पुष्टि करें',correct:'सही!',wrong:'यह सही नहीं है। फिर प्रयास करें।',score:'अंक:',resetQuiz:'प्रश्नोत्तरी रीसेट करें',helpTitle:'नवी मुंबई स्थानीय सहायता केंद्र',helpSub:'सेवाओं, समय और सुगम्यता व्यवस्था की पुष्टि पहले फोन करके करें।',nerulTitle:'टेर्णा इंजीनियरिंग कॉलेज – छात्र सहायता',nerulText:'कॉलेज संबंधी मार्गदर्शन के लिए रिसेप्शन से उचित छात्र सहायता कार्यालय से जोड़ने को कहें।',vashiTitle:'नवी मुंबई नगरपालिका सहायता',vashiText:'नागरिक या सामुदायिक सेवाओं के लिए नगरपालिका हेल्पलाइन पर वाशी केंद्र के बारे में पूछें।',turbheTitle:'सामुदायिक सहायता और मार्गदर्शन',turbheText:'स्थानीय नागरिक कार्यालय से शिक्षा, दिव्यांग सहायता या सार्वजनिक सेवाओं की जानकारी लें।',verifyPhone:'उपयोग से पहले कृपया इस संपर्क की पुष्टि करें।',helpDisclaimer:'प्रोटोटाइप सूचना: ये सामान्य संपर्क मार्ग हैं, सत्यापित विशेष सुगम्यता केंद्र नहीं। प्रोजेक्ट जमा करने से पहले नंबर और सेवाएँ जाँचें।',footerText:'कॉलेज प्रोजेक्ट प्रोटोटाइप · टेर्णा इंजीनियरिंग कॉलेज, नेरुल · डिजिटल सुगम्यता और समावेशी शिक्षा',privacyText:'नोट्स आपके ब्राउज़र में स्थानीय रूप से सहेजे जाते हैं। ब्राउज़र डेटा साफ़ करने पर वे हट सकते हैं।',standardBanner:'● सामान्य मोड चालू · अनुमानित पेज डेटा: 120 KB (वैकल्पिक वीडियो छोड़कर)',liteBanner:'● Lite मोड चालू · अनुमानित पेज डेटा: 9 KB · वीडियो रोके गए',liteOn:'◐ Lite मोड: चालू',liteOff:'◐ Lite मोड: बंद',searchYouTube:'YouTube पर खोजें',saved:'नोट इस डिवाइस पर सहेजा गया।',deleted:'नोट हटा दिया गया।',emptyTitle:'कृपया विषय का शीर्षक और नोट लिखें.'}
+};
+let currentLang='en',liteMode=false,largeText=false;
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+function tr(key){return translations[currentLang][key]||translations.en[key]||key}
+function applyLanguage(lang){currentLang=translations[lang]?lang:'en';document.documentElement.lang=lang==='mr'?'mr':lang==='hi'?'hi':'en';$$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(translations[currentLang][k])el.textContent=tr(k)});$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('#topicSearch').placeholder=tr('searchPlaceholder');$('#noteTitle').placeholder=tr('titlePlaceholder');$('#noteBody').placeholder=tr('bodyPlaceholder');updateBanner();renderNotes()}
+function updateBanner(){const b=$('#dataBanner');b.textContent=liteMode?tr('liteBanner'):tr('standardBanner');$('#liteToggle').textContent=liteMode?tr('liteOn'):tr('liteOff');$('#liteToggle').setAttribute('aria-pressed',String(liteMode))}
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
+$('#liteToggle').addEventListener('click',()=>{liteMode=!liteMode;document.body.classList.toggle('lite',liteMode);if(liteMode){$('#videoArea').replaceChildren();}updateBanner()});
+$('#textToggle').addEventListener('click',()=>{largeText=!largeText;document.documentElement.style.fontSize=largeText?'19px':'16px';$('#textToggle').setAttribute('aria-pressed',String(largeText))});
+function activateTab(name){$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));$$('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==name));}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+function filterLessons(){const q=$('#topicSearch').value.trim().toLowerCase();let count=0;$$('.lesson').forEach(card=>{const hay=(card.dataset.keywords+' '+card.innerText).toLowerCase();const show=!q||hay.includes(q);card.classList.toggle('hidden',!show);if(show)count++});$('#noResults').classList.toggle('hidden',count!==0)}
+$('#topicSearch').addEventListener('input',filterLessons);
+function showLecture(topic){const q=(topic||$('#topicSearch').value||'digital accessibility').trim();const url='https://www.youtube.com/results?search_query='+encodeURIComponent(q+' lecture');$('#lectureTitle').textContent=tr('lectureHeading');$('#lectureInfo').textContent=tr('lectureReady')+' '+q;$('#youtubeSearch').href=url;$('#youtubeSearch').textContent=tr('searchYouTube');$('#lectureBox').classList.remove('hidden');$('#videoArea').replaceChildren();if(!liteMode){const frame=document.createElement('iframe');frame.title='Optional YouTube search preview';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.src='https://www.youtube-nocookie.com/embed?listType=search&list='+encodeURIComponent(q+' lecture');$('#videoArea').append(frame)}$('#lectureBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+$('#findLecture').addEventListener('click',()=>showLecture());$$('.lecture-link').forEach(b=>b.addEventListener('click',()=>showLecture(b.dataset.topic)));
+const lessonText={1:{en:'Digital Accessibility Basics. Make websites usable with clear structure, keyboard access, readable contrast, captions and meaningful image descriptions.',mr:'डिजिटल सुलभतेची मूलतत्त्वे. स्पष्ट रचना, कीबोर्ड वापर, वाचनीय रंग-विरोध, कॅप्शन्स आणि अर्थपूर्ण चित्र-वर्णन वापरून वेबसाइट सुलभ करा.',hi:'डिजिटल सुगम्यता की मूल बातें। स्पष्ट संरचना, कीबोर्ड उपयोग, पढ़ने योग्य कंट्रास्ट, कैप्शन और सार्थक चित्र-विवरण से वेबसाइट को उपयोगी बनाएँ।'},2:{en:'Screen Readers and Keyboard Skills. Explore how screen readers announce page content and how keyboard users navigate links, forms and controls.',mr:'स्क्रीन रीडर आणि कीबोर्ड कौशल्ये. स्क्रीन रीडर पानावरील मजकूर कसा वाचतात आणि कीबोर्डने दुवे व फॉर्म कसे वापरतात ते जाणून घ्या.',hi:'स्क्रीन रीडर और कीबोर्ड कौशल। जानें कि स्क्रीन रीडर पेज की सामग्री कैसे पढ़ते हैं और कीबोर्ड से लिंक व फ़ॉर्म कैसे चलाते हैं।'},3:{en:'Cyber Safety for Students. Use unique passwords, enable two-step verification, protect personal information and verify suspicious messages.',mr:'विद्यार्थ्यांसाठी सायबर सुरक्षा. वेगळे मजबूत पासवर्ड वापरा, द्वि-स्तरीय पडताळणी सुरू करा आणि संशयास्पद संदेश तपासा.',hi:'विद्यार्थियों के लिए साइबर सुरक्षा। अलग मजबूत पासवर्ड रखें, दो-चरणीय सत्यापन चालू करें और संदिग्ध संदेशों की जाँच करें।'},4:{en:'Universal Design for Learning. Offer multiple ways to access information, express learning and stay engaged so more learners can participate.',mr:'शिकण्यासाठी सार्वत्रिक रचना. माहिती समजून घेण्यासाठी, शिकलेले व्यक्त करण्यासाठी आणि सहभागी राहण्यासाठी विविध पर्याय द्या.',hi:'सीखने के लिए सार्वभौमिक डिज़ाइन। जानकारी पाने, सीख व्यक्त करने और जुड़े रहने के कई तरीके दें ताकि अधिक विद्यार्थी भाग ले सकें।'}};
+function speak(text){if(!('speechSynthesis'in window)){alert('Speech playback is not supported in this browser.');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=currentLang==='mr'?'mr-IN':currentLang==='hi'?'hi-IN':'en-IN';u.rate=0.95;window.speechSynthesis.speak(u)}
+$$('.listen').forEach(b=>b.addEventListener('click',()=>speak(lessonText[b.dataset.lesson][currentLang])));
+const STORAGE_KEY='shikshasetu_notes_v1';
+function readNotes(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(v)?v.filter(n=>n&&typeof n.id==='string'&&typeof n.title==='string'&&typeof n.body==='string'):[]}catch(e){return[]}}
+function writeNotes(notes){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(notes));return true}catch(e){alert('Could not save notes. Browser storage may be full or disabled.');return false}}
+function renderNotes(){const root=$('#notesList');root.replaceChildren();const notes=readNotes();if(!notes.length){const p=document.createElement('p');p.className='sub';p.textContent=tr('emptyNotes');root.append(p);return}notes.forEach(note=>{const article=document.createElement('article');article.className='note';const h=document.createElement('h3');h.textContent=note.title;const p=document.createElement('p');p.textContent=note.body;const actions=document.createElement('div');actions.className='actions';const listen=document.createElement('button');listen.className='btn small';listen.textContent=tr('speakNote');listen.addEventListener('click',()=>speak(note.title+'. '+note.body));const del=document.createElement('button');del.className='btn small';del.textContent=tr('deleteNote');del.addEventListener('click',()=>{if(writeNotes(readNotes().filter(n=>n.id!==note.id)))renderNotes()});actions.append(listen,del);article.append(h,p,actions);root.append(article)})}
+$('#noteForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title||!body){alert(tr('emptyTitle'));return}const notes=readNotes();notes.unshift({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),title,body,createdAt:new Date().toISOString()});if(writeNotes(notes)){e.target.reset();renderNotes();}});
+$$('.quiz-q').forEach(q=>$$('.answer',q).forEach(btn=>btn.addEventListener('click',()=>{const already=q.dataset.answered==='true';if(already)return;const good=btn.dataset.correct==='true';q.dataset.answered='true';q.dataset.wasCorrect=String(good);$$('.answer',q).forEach(a=>{a.disabled=true;if(a.dataset.correct==='true')a.classList.add('correct')});if(!good)btn.classList.add('wrong');$('.feedback',q).textContent=good?tr('correct'):tr('wrong');updateScore()})));
+function updateScore(){const correct=$$('.quiz-q').filter(q=>q.dataset.answered==='true'&&q.dataset.wasCorrect==='true').length;$('#score').textContent=tr('score')+' '+correct+' / 3'}
+$('#resetQuiz').addEventListener('click',()=>{$$('.quiz-q').forEach(q=>{delete q.dataset.answered;delete q.dataset.wasCorrect;$$('.answer',q).forEach(a=>{a.disabled=false;a.classList.remove('correct','wrong')});$('.feedback',q).textContent=''});updateScore()});
+applyLanguage('en');renderNotes();updateScore();
+</script>
+</body>
+</html>
 
-  <footer>
-    <p><strong>Digital Accessibility & Inclusive Education Prototype</strong></p>
-    <p>Presented by Team — Terna Engineering College, Nerul, Navi Mumbai</p>
-  </footer>
-  <script>
-    const translations = {
-      en: {
-        appTitle: "ShikshaSetu Navi Mumbai",
-        heroHeading: "Simple, Free Learning for Every Student in Navi Mumbai",
-        heroSub: "Search any topic for lectures, switch to your language, listen aloud, or store your own notes offline.",
-        lessonsHeading: "📖 Easy Study Modules",
-        notesHeading: "📝 My Offline Notes (Stored on Device)",
-        helpHeading: "🤝 Need Human Help? Visit a Navi Mumbai Support Desk",
-        helpSub: "Share a phone at home or need help with online forms? Visit our free local centers:",
-        listen: "🔊 Listen", save: "⬇️ Save Offline", saved: "✅ Saved", watch: "▶ Watch Lecture",
-        lessons: [
-          { id: 1, tag: "Digital Basics • 15 KB", banner: "📱 Safe Smartphone & Form Guide", title: "How to Use Online Forms Safely", desc: "Step-by-step guide to filling scholarship and college forms without sharing OTPs.", query: "how to fill online scholarship form safely hindi marathi" },
-          { id: 2, tag: "Science • 22 KB", banner: "⚡ Solar Energy & Electricity", title: "Understanding Clean Power", desc: "Simple explanation of how solar panels work at home and in schools.", query: "how solar panels work simple explanation" },
-          { id: 3, tag: "Career Skills • 18 KB", banner: "💻 Interview & Resume Basics", title: "First Job Preparation", desc: "Short audio-supported lessons to help local students build confidence.", query: "interview preparation tips for students" }
-        ]
-      },
-      mr: {
-        appTitle: "शिक्षासेतू नवी मुंबई",
-        heroHeading: "नवी मुंबईतील प्रत्येक विद्यार्थ्यासाठी सोपे आणि मोफत शिक्षण",
-        heroSub: "कोणताही विषय शोधा, तुमची भाषा निवडा, धडे ऐका किंवा स्वतःच्या नोट्स ऑफलाइन सेव्ह करा.",
-        lessonsHeading: "📖 सोपे अभ्यास विभाग",
-        notesHeading: "📝 माझ्या ऑफलाइन नोट्स",
-        helpHeading: "🤝 मदत हवी आहे? नवी मुंबई मदत केंद्राला भेट द्या",
-        helpSub: "घरात एकच फोन असेल किंवा ऑनलाइन फॉर्म भरण्यास मदत हवी असेल, तर आमच्या केंद्रांवर या:",
-        listen: "🔊 ऐका", save: "⬇️ ऑफलाइन सेव्ह", saved: "✅ सेव्ह केले", watch: "▶ व्हिडिओ पहा",
-        lessons: [
-          { id: 1, tag: "डिजिटल माहिती • 15 KB", banner: "📱 सुरक्षित स्मार्टफोन आणि फॉर्म", title: "ऑनलाइन फॉर्म सुरक्षितपणे कसे भरावेत", desc: "OTP शेअर न करता शिष्यवृत्ती व कॉलेजचे फॉर्म भरण्याची सोपी माहिती.", query: "online form filling guide marathi" },
-          { id: 2, tag: "विज्ञान • 22 KB", banner: "⚡ सौर ऊर्जा आणि वीज बचत", title: "सौर ऊर्जा कशी काम करते?", desc: "घरावर आणि शाळांमध्ये सोलर पॅनेलद्वारे वीज कशी तयार होते याची सोपी माहिती.", query: "solar energy explanation in marathi" },
-          { id: 3, tag: "कौशल्य विकास • 18 KB", banner: "💻 मुलाखत आणि संवाद कौशल्य", title: "पहिल्या नोकरीची तयारी", desc: "मराठी माध्यमाच्या विद्यार्थ्यांचा आत्मविश्वास वाढवण्यासाठी उपयुक्त धडे.", query: "job interview tips in marathi" }
-        ]
-      },
-      hi: {
-        appTitle: "शिक्षासेतु नवी मुंबई",
-        heroHeading: "नवी मुंबई के हर छात्र के लिए आसान और मुफ्त पढ़ाई",
-        heroSub: "कोई भी विषय खोजें, अपनी भाषा चुनें, पाठ सुनें, या अपने नोट्स ऑफलाइन सेव करें।",
-        lessonsHeading: "📖 आसान अध्ययन मॉड्यूल",
-        notesHeading: "📝 मेरे ऑफलाइन नोट्स",
-        helpHeading: "🤝 मदद चाहिए? नवी मुंबई सहायता केंद्र पर आएं",
-        helpSub: "घर में एक ही फोन है या ऑनलाइन फॉर्म भरने में मदद चाहिए? हमारे केंद्रों पर संपर्क करें:",
-        listen: "🔊 सुनें", save: "⬇️ ऑफलाइन सेव", saved: "✅ सेव हो गया", watch: "▶ लेक्चर देखें",
-        lessons: [
-          { id: 1, tag: "डिजिटल ज्ञान • 15 KB", banner: "📱 सुरक्षित मोबाइल और फॉर्म गाइड", title: "ऑनलाइन फॉर्म सुरक्षित रूप से कैसे भरें", desc: "बिना OTP बताए छात्रवृत्ति और कॉलेज फॉर्म भरने की आसान जानकारी।", query: "online form kaise bhare hindi" },
-          { id: 2, tag: "विज्ञान • 22 KB", banner: "⚡ सौर ऊर्जा और बिजली", title: "सोलर पैनल कैसे काम करता है?", desc: "घरों और स्कूलों में सूरज की रोशनी से बिजली बनने की प्रक्रिया सरल शब्दों में।", query: "solar panel kaise kaam karta hai hindi" },
-          { id: 3, tag: "करियर कौशल • 18 KB", banner: "💻 इंटरव्यू और संवाद तैयारी", title: "पहली नौकरी की तैयारी", desc: "हिंदी माध्यम के छात्रों का आत्मविश्वास बढ़ाने के लिए छोटे ऑडियो पाठ।", query: "interview preparation in hindi" }
-        ]
-      }
-    };
-
-    let currentLang = "en";
-    let liteMode = false;
-    let largeFont = false;
-    let savedIds = [];
-    let customNotes = [];
-
-    try {
-      savedIds = JSON.parse(localStorage.getItem("savedLessons")) || [];
-      customNotes = JSON.parse(localStorage.getItem("customNotes")) || [];
-    } catch (e) {
-      savedIds = [];
-      customNotes = [];
-    }
-
-    function updateCounter() {
-      document.getElementById("savedCounter").textContent = "💾 Saved Offline: " + (savedIds.length + customNotes.length);
-    }
-
-    function renderLessons() {
-      const t = translations[currentLang];
-      const filter = document.getElementById("topicInput").value.toLowerCase();
-      document.getElementById("appTitle").textContent = t.appTitle;
-      document.getElementById("heroHeading").textContent = t.heroHeading;
-      document.getElementById("heroSub").textContent = t.heroSub;
-      document.getElementById("lessonsHeading").textContent = t.lessonsHeading;
-      document.getElementById("notesHeading").textContent = t.notesHeading;
-      document.getElementById("helpHeading").textContent = t.helpHeading;
-      document.getElementById("helpSub").textContent = t.helpSub;
-      updateCounter();
-
-      const container = document.getElementById("lessonsContainer");
-      container.innerHTML = "";
-
-      const filtered = t.lessons.filter(function(l) {
-        return l.title.toLowerCase().includes(filter) || l.desc.toLowerCase().includes(filter);
-      });
-
-      filtered.forEach(function(lesson) {
-        const isSaved = savedIds.includes(lesson.id);
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const topDiv = document.createElement("div");
-        const media = document.createElement("div");
-        media.className = "media-box";
-        media.textContent = lesson.banner;
-
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = lesson.tag;
-
-        const h3 = document.createElement("h3");
-        h3.textContent = lesson.title;
-
-        const p = document.createElement("p");
-        p.textContent = lesson.desc;
-
-        topDiv.appendChild(media);
-        topDiv.appendChild(badge);
-        topDiv.appendChild(h3);
-        topDiv.appendChild(p);
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const btnListen = document.createElement("button");
-        btnListen.className = "btn btn-primary";
-        btnListen.textContent = t.listen;
-        btnListen.onclick = function() { speakText(lesson.title + ". " + lesson.desc); };
-
-        const btnWatch = document.createElement("a");
-        btnWatch.className = "btn btn-yt";
-        btnWatch.href = "https://youtube.com" + encodeURIComponent(lesson.query);
-        btnWatch.target = "_blank";
-        btnWatch.textContent = t.watch;
-
-        const btnSave = document.createElement("button");
-        btnSave.className = isSaved ? "btn btn-save saved" : "btn btn-save";
-        btnSave.textContent = isSaved ? t.saved : t.save;
-        btnSave.onclick = function() { toggleSave(lesson.id); };
-
-        actions.appendChild(btnListen);
-        actions.appendChild(btnWatch);
-        actions.appendChild(btnSave);
-
-        card.appendChild(topDiv);
-        card.appendChild(actions);
-        container.appendChild(card);
-      });
-    }
-
-    function searchYouTube() {
-      const q = document.getElementById("topicInput").value.trim();
-      const box = document.getElementById("ytResultBox");
-      if (!q) {
-        alert("Please type a topic first (e.g., Basic Electrical, Python, Solar Energy).");
-        return;
-      }
-      const ytUrl = "https://youtube.com" + encodeURIComponent(q + " lecture simple explanation");
-      box.innerHTML = "";
-      const alertDiv = document.createElement("div");
-      alertDiv.className = "yt-alert";
-      alertDiv.style.background = liteMode ? "#fef3c7" : "#fee2e2";
-
-      const link = document.createElement("a");
-      link.href = ytUrl;
-      link.target = "_blank";
-      link.style.fontWeight = "700";
-      link.style.color = liteMode ? "#b45309" : "#b91c1c";
-      link.textContent = liteMode
-        ? "⚡ Data Saver ON: Tap to open YouTube Lite Search for '" + q + "' →"
-        : "▶ Watch Free Video Lectures on '" + q + "' on YouTube →";
-
-      alertDiv.appendChild(link);
-      box.appendChild(alertDiv);
-    }
-
-    function addCustomNote() {
-      const titleInput = document.getElementById("noteTitle");
-      const bodyInput = document.getElementById("noteBody");
-      const title = titleInput.value.trim();
-      const body = bodyInput.value.trim();
-      if (!title || !body) {
-        alert("Enter both a title and note content.");
-        return;
-      }
-      customNotes.unshift({ id: Date.now(), title: title, body: body });
-      localStorage.setItem("customNotes", JSON.stringify(customNotes));
-      titleInput.value = "";
-      bodyInput.value = "";
-      renderNotes();
-      updateCounter();
-    }
-
-    function deleteNote(id) {
-      customNotes = customNotes.filter(function(n) { return n.id !== id; });
-      localStorage.setItem("customNotes", JSON.stringify(customNotes));
-      renderNotes();
-      updateCounter();
-    }
-
-    function renderNotes() {
-      const list = document.getElementById("customNotesList");
-      list.innerHTML = "";
-      customNotes.forEach(function(n) {
-        const div = document.createElement("div");
-        div.className = "note-item";
-
-        const strong = document.createElement("strong");
